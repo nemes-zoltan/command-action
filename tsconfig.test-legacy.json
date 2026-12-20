@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.test.json",
+  "compilerOptions": {
+    "outDir": ".test-build/legacy",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  }
+}

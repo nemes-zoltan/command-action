@@ -1,0 +1,51 @@
+{
+  "name": "command-action",
+  "version": "0.1.0",
+  "description": "Typed business actions and flows for TypeScript: interactor pattern with hooks, middleware and rollback.",
+  "keywords": [
+    "interactor",
+    "organizer",
+    "use-case",
+    "command-pattern",
+    "action",
+    "flow",
+    "business-logic",
+    "railway",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "nemes-zoltan",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p .",
+    "clean": "rm -rf dist .test-build",
+    "prepublishOnly": "npm run clean && npm run lint && npm run typecheck && npm test && npm run build",
+    "test": "npm run test:standard && npm run test:legacy",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test:standard": "tsc -p tsconfig.test.json && node --test \".test-build/standard/test/**/*.test.js\"",
+    "test:legacy": "tsc -p tsconfig.test-legacy.json && node --test \".test-build/legacy/test/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "^24.19.5",
+    "typescript": "^7.0.2"
+  }
+}
